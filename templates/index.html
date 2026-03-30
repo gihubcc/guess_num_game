@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>数字猜谜游戏</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .game-container {
+            margin-bottom: 30px;
+        }
+        .history {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .message {
+            color: green;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>数字猜谜游戏</h1>
+    
+    <div class="game-container">
+        <p>猜一个4位不重复的数字。每次会告诉你：</p>
+        <ul>
+            <li>有多少个数字是正确的</li>
+            <li>有多少个数字位置也是正确的</li>
+        </ul>
+        
+        <form method="POST">
+            <input type="text" name="guess" maxlength="4" placeholder="输入4位数字" required>
+            <button type="submit">猜</button>
+            <a href="/newgame" style="margin-left: 10px;">新游戏</a>
+        </form>
+        
+        {% if message %}
+            <div class="message {% if '错误' in message %}error{% endif %}">{{ message }}</div>
+        {% endif %}
+        
+        {% if history %}
+        <div class="history">
+            <h3>猜测历史</h3>
+            <table>
+                <tr>
+                    <th>尝试次数</th>
+                    <th>猜测数字</th>
+                    <th>正确数字</th>
+                    <th>正确位置</th>
+                </tr>
+                {% for attempt in history %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ attempt.guess }}</td>
+                    <td>{{ attempt.correct_digits }}</td>
+                    <td>{{ attempt.correct_positions }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endif %}
+    </div>
+    
+    {% if scores %}
+    <div class="scoreboard">
+        <h2>记分板</h2>
+        <table>
+            <tr>
+                <th>目标数字</th>
+                <th>尝试次数</th>
+            </tr>
+            {% for number, attempts in scores.items() %}
+            <tr>
+                <td>{{ number }}</td>
+                <td>{{ attempts }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+</body>
+</html>
